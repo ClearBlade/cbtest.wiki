@@ -69,11 +69,11 @@ s, err := system.UseOrImportE(t, "<PATH-TO-SYSTEM>") // will return error on fai
 
 ### Destroying a system
 
-Unless we destroy the system explicitly, it will be kept around after the test is over. Therefore we should destroy as follows:
+Unless we destroy the system explicitly, it will be kept around after the test is over. Therefore we should destroy it as follows:
 
 ```Go
 ...
-s := system.UseOrImport(t, "<PATH-TO-SYSTEM>") // or `Import`, `Use`, etc
+s := system.UseOrImport(t, "<PATH-TO-SYSTEM>") // or `Import[E]`, `Use[E]`, etc
 ...
 defer system.Destroy(t, s)
 ...
