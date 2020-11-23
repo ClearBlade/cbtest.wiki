@@ -9,7 +9,27 @@ In order to write effective tests, it's important to follow the guidelines:
 4. If there are dependencies or commonalities between tests (types, functions, etc), these should be extracted into
 their own "testcommon", "testhelpers", or similar packages.
 
+Check the [examples](https://github.com/ClearBlade/cbtest/tree/master/examples) folder for tests that follow these conventions.
+
+### `system` module
+
+The core and most important module for testing systems is the `github.com/clearblade/cbtest/modules/system` module. It contains
+functions for importing, destroying, or using existing systems.
+
 ## Import and test system
+
+In order to import a system for testing use the `Import` or `ImportE` functions in the `system` module:
+
+```Go
+...
+s := system.Import(t, "<PATH-TO-SYSTEM>") // will panic on failure
+...
+s, err := system.ImportE(t, "<PATH-TO-SYSTEM>") // will return error on failure
+...
+```
+
+A common convention in all the modules is to suffix a function with `*E` to indicate that it returns an error on failure instead
+of panicking and failing the test right away.
 
 
 ## Use and test existing system
