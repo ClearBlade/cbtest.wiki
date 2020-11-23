@@ -16,7 +16,7 @@ Check the [examples](https://github.com/ClearBlade/cbtest/tree/master/examples) 
 The core and most important module for testing systems is the `github.com/clearblade/cbtest/modules/system` module. It contains
 functions for importing, destroying, or using existing systems.
 
-## Import and test system
+### Import and test system
 
 In order to import a system for testing use the `Import` or `ImportE` functions in the `system` module:
 
@@ -32,4 +32,18 @@ A common convention in all the modules is to suffix a function with `*E` to indi
 of panicking and failing the test right away.
 
 
-## Use and test existing system
+### Use and test existing system
+
+If you don't want to import a system because it takes too long, or because you have a system that is already running that you
+want to test, you can use the `Use` or `UseE` functions instead:
+
+```Go
+...
+s := system.Use(t) // will panic on failure
+...
+s, err := system.UseE(t) // will return error on failure
+...
+```
+
+Note that the functions above will infer the system that is gonna be used based on the config or flags passed to `cbtest` when
+it was invoked using `go test`.
