@@ -14,9 +14,8 @@ Check the [examples](https://github.com/ClearBlade/cbtest/tree/master/examples) 
 ### `system` module
 
 The core and most important module for testing systems is the `github.com/clearblade/cbtest/modules/system` module. It contains
-functions for importing, destroying, or using existing systems.
-
-Most functions in this module will return an instance of `*system.EphemeralSystem`, which represents the system we are testing.
+functions for importing, destroying, or using existing systems. Most functions in this module will return an instance of
+`*system.EphemeralSystem`, which represents the system we are testing.
 
 ### Import a system
 
@@ -67,3 +66,14 @@ s := system.UseOrImport(t, "<PATH-TO-SYSTEM>") // will panic on failure
 s, err := system.UseOrImportE(t, "<PATH-TO-SYSTEM>") // will return error on failure
 ...
 ```
+
+### Destroying a system
+
+Unless we destroy the system explicitly, it will be kept around after the test is over. Therefore we should destroy as follows:
+
+```Go
+s := system.UseOrImport(t, "<PATH-TO-SYSTEM>") // or `Import`, `Use`, etc
+defer system.Destroy(t, s)
+```
+
+**Note** that external systems (`Use[E]`, `UseOrImport[E]`) will **not** be destroyed by `Destroy`.
