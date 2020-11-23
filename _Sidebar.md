@@ -5,9 +5,12 @@
 
 [Project structure](Project-structure)
 
-## Tests
+## Content
 
-[Basis](Writing-tests-basics)
+[Running cbtest](Rnning-cbtest)
+
+[Writing tests basics](Writing-tests-basics)
 
 ## Contributing
 
+[Contributing](Contributing)
