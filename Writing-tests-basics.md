@@ -6,12 +6,14 @@ In order to write effective tests, it's important to follow the guidelines:
 
 3. Test should be as independent as possible (no dependencies between tests).
 
-4. If there are dependencies or commonalities between tests (types, functions, etc), these should be extracted into
-their own "testcommon", "testhelpers", or similar packages.
+4. If there are dependencies or commonalities between tests (types, functions, etc),
+   these should be extracted into their own "testcommon", "testhelpers", or similar
+   packages.
 
-Check the [examples](https://github.com/ClearBlade/cbtest/tree/master/examples) folder for tests that follow these conventions.
+Check the [examples](https://github.com/ClearBlade/cbtest/tree/master/examples)
+folder for tests that follow these conventions.
 
-## `system` module
+### `system` module
 
 The core and most important module for testing systems is the `github.com/clearblade/cbtest/modules/system` module. It contains
 functions for importing, destroying, or using existing systems. Most functions in this module will return an instance of
@@ -81,7 +83,7 @@ defer system.Destroy(t, s)
 
 **Note** that external systems (`Use[E]`, `UseOrImport[E]`) will **not** be destroyed by `Destroy`.
 
-## `auth` module
+### `auth` module
 
 The `github.com/clearblade/cbtest/modules/auth` module contains function registering and logging in as developers, users, devices,
 etc.
@@ -101,3 +103,7 @@ devClient, err := auth.LoginAsDevE(t, s) // will return error on failure
 ```
 
 The returned client will be a standard [Go SDK][clearblade-go-sdk] developer client.
+
+### What's next?
+
+Most of
