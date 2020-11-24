@@ -1,6 +1,6 @@
 [go-testing]: https://golang.org/pkg/testing/
 
-**Every** change not comming from the core develoeprs should go through a PR.
+**Every** change not comming from the core developers should go through a PR.
 
 ### Overview
 
@@ -30,9 +30,8 @@ When adding new flags to `cbtest` all of them should start with the prefix
 ### Adding new modules
 
 Most new modules will start in the `contrib` package, once they are in good shape,
-they will be moved to the `modules` package.
-
-Modules will usually expose functions that:
+they will be moved to the `modules` package. Modules will usually expose functions
+that:
 
 1. Make the interaction with the ClearBade system easier (query data, etc).
 
@@ -44,9 +43,9 @@ Each exposed function in the modules must provide the follow variants:
 
 ```Go
 ...
-[Fname](t cbtest.T, provider provider.ConfigAndClient, [rest args]) Rtype // panic on failure
+[Fname](t cbtest.T, provider provider.ConfigAndClient[, rest args]) Rtype // panic on failure
 ...
-[Fname]E(t cbtest.T, provider provider.ConfigAndClient, [rest args]) (Rtype, error) // return error on failure
+[Fname]E(t cbtest.T, provider provider.ConfigAndClient[, rest args]) (Rtype, error) // return error on failure
 ...
 ```
 

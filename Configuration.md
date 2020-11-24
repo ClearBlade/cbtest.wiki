@@ -5,9 +5,9 @@ in this section we provide some general information that might be helpful.
 
 ### Specifying configuration
 
-`cbtest` will use a default configuration, and read its overrides from a config
-file or the CLI flags that we pass when we execute a test using `go tests`, with
-the flags taking precedence over the config file.
+`cbtest` will use a default configuration, and then read the overrides from a
+config file or the CLI flags that we pass when we execute a test using `go test`,
+with the flags taking precedence over the config file.
 
 The configuration file can be specified using the `-cbtest.config` flag:
 

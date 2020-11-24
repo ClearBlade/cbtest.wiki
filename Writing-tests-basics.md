@@ -8,7 +8,7 @@ In order to write effective tests, it's important to follow the guidelines:
 3. Test should be as independent as possible (no dependencies between tests).
 
 4. If there are dependencies or commonalities between tests (types, functions, etc),
-   these should be extracted into their own "testcommon", "testhelpers", or similar
+   these should be extracted into their own `testcommon`, `testhelpers`, or similar
    packages.
 
 Check the [examples](https://github.com/ClearBlade/cbtest/tree/master/examples)
@@ -16,8 +16,8 @@ folder for tests that follow these conventions.
 
 ### Creating and destroying a system
 
-Most test will either import or use an existing system, and destroy it or close it once
-the test is over. To that end, we can use the `github.com/clearblade/cbtest/modules/system`
+Most test will either use an existing system or import into a new one, and close it
+or destroy it once the test is over. To that end, we can use the `github.com/clearblade/cbtest/modules/system`
 module.
 
 To use or create a system:
@@ -66,7 +66,7 @@ trying to import it.
 
 #### Importing into a new system
 
-Similar to using an existing system, the following conditions need to be met:
+The following conditions need to be met:
 
 1. Provide no system info.
 
@@ -95,11 +95,11 @@ The returned client will be a standard [Go SDK][clearblade-go-sdk] developer cli
 [testify]: https://github.com/stretchr/testify#assert-package
 
 For assertions we recommend using the `assert` or `require` packages from the
-[testify library][testify]. However, some modules will include assertion functions
-that can make the tests more readable in some cases.
+[testify library][testify].
 
-For example, the `github.com/clearblade/cbtest/modules/service` module contains a
-function for checking that the response from a service is what we were expecting:
+However, some modules will include assertion functions that can make the tests more readable.
+For example, the `github.com/clearblade/cbtest/modules/service` module contains a function for
+checking that the response from a service is what we were expecting:
 
 ```Go
 ...
