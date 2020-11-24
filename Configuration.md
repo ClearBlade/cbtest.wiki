@@ -3,6 +3,22 @@ The best reference for the configuration options is the `config` package,
 as it contains the structure and the flags the `cbtest` parses. However,
 in this section we provide some general information that might be helpful.
 
+A sample configuration file looks like follows:
+
+```json
+{
+  "platformUrl": "https://INSTANCE.clearblade.com",
+  "messagingUrl": "INSTANCE.clearblade.com:1883",
+  "registrationKey": "some-registration-key",
+  "systemKey": "abc123abc123abc123abc123abc123",
+  "systemSecret": "ABC123ABC123ABC123ABC123ABC123",
+  "developer": {
+    "email": "some-email@email.com",
+    "password": "some-password"
+  }
+}
+```
+
 ### Specifying configuration
 
 `cbtest` will use a default configuration, and then read the overrides from a
