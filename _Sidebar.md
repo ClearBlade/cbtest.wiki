@@ -13,6 +13,8 @@
 
 [Writing tests basics](Writing-tests-basics)
 
+[Next steps](Next-steps)
+
 ### Contributing
 
 [Contributing](Contributing)
