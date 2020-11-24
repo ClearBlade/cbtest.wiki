@@ -4,18 +4,18 @@
 
 ### Overview
 
-`cbtest` was developed with the following points in mind:
+`cbtest` is being developed with the following points in mind:
 
 1. Easy to get started.
 
-2. Provide `modules` that are easier to locate and navigate (`contrib` or
+2. Provide modules that are easier to locate and navigate (`contrib` or
    `modules` packages).
 
 3. Provide helper functions and assertions that make tests more expressive.
 
 4. Make use of the Golang [testing][go-testing] library whenever possible.
 
-5. New features must include tests whenever possible.
+5. New features must include tests.
 
 ### Changing the config format, flags, etc
 

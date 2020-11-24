@@ -1,3 +1,4 @@
+
 In order to write effective tests, it's important to follow the guidelines:
 
 1. Each test goes in its own Go package.
@@ -13,53 +14,13 @@ In order to write effective tests, it's important to follow the guidelines:
 Check the [examples](https://github.com/ClearBlade/cbtest/tree/master/examples)
 folder for tests that follow these conventions.
 
-### `system` module
+### Creating and destroying a system
 
-The core and most important module for testing systems is the `github.com/clearblade/cbtest/modules/system` module. It contains
-functions for importing, destroying, or using existing systems. Most functions in this module will return an instance of
-`*system.EphemeralSystem`, which represents the system we are testing.
+Most test will either import or use an existing system, and destroy it or close it once
+the test is over. To that end, we can use the `github.com/clearblade/cbtest/modules/system`
+module.
 
-### Import a system
-
-In order to import a system for testing use the `Import` or `ImportE` functions in the `system` module:
-
-```Go
-...
-s := system.Import(t, "<PATH-TO-SYSTEM>") // will panic on failure
-...
-s, err := system.ImportE(t, "<PATH-TO-SYSTEM>") // will return error on failure
-...
-```
-
-A common convention in all the modules is to suffix a function with `*E` to indicate that it returns an error on failure instead
-of panicking and failing the test right away.
-
-### Use an existing system
-
-You can use the `Use` or `UseE` functions if you don't want to import your system for testing, either because it takes too long
-or because the state of the system you want to test is hard to replicate:
-
-```Go
-...
-s := system.Use(t) // will panic on failure
-...
-s, err := system.UseE(t) // will return error on failure
-...
-```
-
-Note that the functions above will infer the system that is gonna be used based on the config or flags passed to `cbtest` when
-it was invoked using `go test`.
-
-### Use or import a system
-
-There's another handy function in the `system` module named `UseOrImport` (and `UseOrImportE`). The function checks if an existing
-system info was provided in the config or the flags and does one of two things:
-
-1. Uses the system if the info was provided.
-
-2. Falls back to import the system otherwise.
-
-Usage looks like follows:
+To use or create a system:
 
 ```Go
 ...
@@ -69,30 +30,54 @@ s, err := system.UseOrImportE(t, "<PATH-TO-SYSTEM>") // will return error on fai
 ...
 ```
 
-### Destroying a system
-
-Unless we destroy the system explicitly, it will be kept around after the test is over. Therefore we should destroy it as follows:
+The statement above will use an existing system if the info is provided, otherwise,
+it will import the system located at the given path. To close it or destroy it once
+we are done with the test, we usually follow the creation statement with:
 
 ```Go
 ...
-s := system.UseOrImport(t, "<PATH-TO-SYSTEM>") // or `Import[E]`, `Use[E]`, etc
-...
-defer system.Destroy(t, s)
+defer system.Close(t, s)
 ...
 ```
 
-**Note** that external systems (`Use[E]`, `UseOrImport[E]`) will **not** be destroyed by `Destroy`.
+Which will close the system once the current function returns (usually the test
+function). The behavior of `Close[E]` changes depending on the system (external
+vs. imported) and the action we were trying to take when executing the test.
+For instance:
 
-### `auth` module
+- An external system (`Use`) will be closed, never destroyed.
 
-The `github.com/clearblade/cbtest/modules/auth` module contains function registering and logging in as developers, users, devices,
-etc.
+- An imported system that we are trying to save (`-cbtest.config-out` flag) will
+  be kept, not destroyed.
+
+- An imported system in all other cases will be destroyed.
+
+#### Using an existing system
+
+In order to run a test against an existing system we need two things:
+
+1. Provide the system information (key, secret, credentials, etc) from either the
+   config file, the flags, or both.
+
+2. Make sure the test is using `Use[E]` or `UseOrImport[E]`.
+
+If those two conditions are met, the test will use an existing system instead of
+trying to import it.
+
+#### Importing into a new system
+
+Similar to using an existing system, the following conditions need to be met:
+
+1. Provide no system info.
+
+2. The tests is using either `Import[E]` or `UseOrImport[E]`.
 
 ### Obtaining client from ephemeral system
 
 [clearblade-go-sdk]: https://github.com/clearblade/Go-SDK
 
-In order to log in as a developer into a system from the `system` module, you can use the `LoginAsDev` or `LoginAsDevE`:
+In order to log in as a developer into a system from the `system` module, you can use the
+`LoginAsDev[E]` from the `github.com/clearblade/cbtest/modules/auth` module:
 
 ```Go
 ...
@@ -104,6 +89,25 @@ devClient, err := auth.LoginAsDevE(t, s) // will return error on failure
 
 The returned client will be a standard [Go SDK][clearblade-go-sdk] developer client.
 
-### What's next?
+### Assertions
 
-Most of
+[modules]: https://github.com/ClearBlade/cbtest/tree/master/modules
+[testify]: https://github.com/stretchr/testify#assert-package
+
+For assertions we recommend using the `assert` or `require` packages from the
+[testify library][testify]. However, some modules will include assertion functions
+that can make the tests more readable in some cases.
+
+For example, the `github.com/clearblade/cbtest/modules/service` module contains a
+function for checking that the response from a service is what we were expecting:
+
+```Go
+...
+resp, err := devClient.CallService(s.SystemKey(), "<SERVICE-NAME>", <SERVICE-PAYLOAD>, <LOG-TRUE-FALSE>)
+require.NoError(t, err)
+...
+service.AssertResponseEqual(t, <EXPECTED>, resp)
+...
+```
+
+Please refer to each of the [modules][modules] for more information.

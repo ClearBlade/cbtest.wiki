@@ -16,14 +16,14 @@ The root folder of the project contains all the main packages for `cbtest`:
 - `provider` defines the interfaces that we use for decoupling config provisioning for
   the modules.
 
-### Notes
+## Notes
 
-## Modules
+### Modules
 
 In General, modules are separated by the domain they operate on (systems, auth,
 collection, service, etc). So keep that in mind when exploring what's available.
 
-## Contrib
+### Contrib
 
 Also contains modules, but only those that are not considered stable or essential
 enough to be included in the core `modules` package. Kinda like a "staging" package

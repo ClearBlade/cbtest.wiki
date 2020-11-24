@@ -7,7 +7,9 @@
 
 ## Content
 
-[Running cbtest](Rnning-cbtest)
+[Running cbtest](Running-cbtest)
+
+[Configuration](Configuration)
 
 [Writing tests basics](Writing-tests-basics)
 

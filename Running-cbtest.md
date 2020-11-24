@@ -12,22 +12,44 @@ requires them) you can run:
 go test -v <PATH-TO-TEST> -args <OTHER-FLAGS>
 ```
 
-### Specifying configuration
+Note that the `-v` flag is only needed if you want verbose output.
 
-`cbtest` will use a default configuration, and read its overrides from a config
-file or the CLI flags that we pass when we execute a test using `go tests` (with
-the flags taking precedence over the config file).
+### Running tests in parallel
 
-The configuration file can be specified using the `-cbtest.config` flag:
+Consider the following directory structure for our tests:
 
 ```
-go test -v <PATH-TO-TEST> -args -cbtest.config <PATH-TO-CONFIG>
+tests/
+
+    foo_test/
+        foo_test.go
+
+    bar_test/
+        bar_test.go
+
+    baz_test/
+        baz_test.go
 ```
 
-If you want to see what other flags are available you can run:
+Executing `go test -v tests/...` will run each package (`foo_test`, `bar_test`,
+`baz_test`) in **parallel**, while each test inside a package will be run
+**sequentially**.
+
+Something to keep in mind is that Go will only run one package per cpu-core,
+therefore, if you have 8 cores (`GOMAXPROCS`) only 8 package tests will be run
+in parallel. This can be overriden by using the `-p` flag:
 
 ```
-go test -v <PATH-TO-TEST> -args -h
+go test <PATH-TO-TEST> -p <NUM-PARALLEL> - args <OTHER-FLAGS>
 ```
 
-Most flags specific to `cbtest` will be prefixed with `cbtest.*`.
+### Other test runners
+
+[ginkgo]: https://github.com/onsi/ginkgo
+[ginkgo-example]: https://github.com/ClearBlade/cbtest/tree/master/examples/ginkgo_test
+
+`cbtest` defines the `cbtest.T` interface, which is compatible with the standard
+`go test` and other frameworks that accept similar interfaces:
+
+- [Ginkgo][ginkgo]: can be used by passing `GinkgoT()` to `cbtest` instead of
+  `t *testing.T`. Check the [Ginkgo example][ginkgo-example] for reference.
