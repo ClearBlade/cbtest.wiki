@@ -36,12 +36,12 @@ we are done with the test, we usually follow the creation statement with:
 
 ```Go
 ...
-defer system.Close(t, s)
+defer system.Finish(t, s)
 ...
 ```
 
 Which will close the system once the current function returns (usually the test
-function). The behavior of `Close[E]` changes depending on the system (external
+function). The behavior of `Finish[E]` changes depending on the system (external
 vs. imported) and the action we were trying to take when executing the test.
 For instance:
 
