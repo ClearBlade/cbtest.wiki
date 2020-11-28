@@ -105,8 +105,9 @@ verified := check.VerifyE(t, ACTUAL, MATCHER) // will return boolean on failure
 ...
 ```
 
-For example, you can use the `Verify[E]` functions to check the response of a code
-service:
+#### In practice
+
+You can use the `Verify[E]` functions to check the response of a code service:
 
 ```Go
 ...
