@@ -140,7 +140,7 @@ Please refer to each of the [modules][modules] for more information.
 
 #### Alternatives to `Verify[E]`
 
-[testify]: https://github.com/stretchr/testify#assert-package
+[testify]: https://github.com/stretchr/testify
 
 If for some reason you dislike the `check` module, you can always use other
 assertion libraries. In that case, we recommend using the `assert` or `require`
