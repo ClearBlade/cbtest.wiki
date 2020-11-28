@@ -143,7 +143,7 @@ Please refer to each of the [modules][modules] for more information.
 [testify]: https://github.com/stretchr/testify
 
 If for some reason you dislike the `check` module, you can always use other
-assertion libraries. In that case, we recommend using the `assert` or `require`
+assertion libraries. In that case, we recommend using the `assert` and `require`
 packages from the [testify library][testify] as alternatives to `check.VerifyE`
 and `check.Verify` respectively.
 
