@@ -95,31 +95,31 @@ The returned client will be a standard [Go SDK][clearblade-go-sdk] developer cli
 
 The `github.com/clearblade/cbtest/modules/check` can be used for assertions (through
 you are not required to use it). The module exposes a `Matcher` interface, as well
-as some `Matcher` implementations that can be used with the `Verify[E]` functions:
+as some `Matcher` implementations that can be used with the `Expect[E]` functions:
 
 ```Go
 ...
-check.Verify(t, ACTUAL, MATCHER) // will panic on failure
+check.Expect(t, ACTUAL, MATCHER) // will panic on failure
 ...
-verified := check.VerifyE(t, ACTUAL, MATCHER) // will return boolean on failure
+verified := check.ExpectE(t, ACTUAL, MATCHER) // will return boolean on failure
 ...
 ```
 
 #### In practice
 
-You can use the `Verify[E]` functions to check the response of a code service:
+You can use the `Expect[E]` functions to check the response of a code service:
 
 ```Go
 ...
 resp, err := devClient.CallService(s.SystemKey(), <SERVICE-NAME>, <SERVICE-PAYLOAD>, <LOG-TRUE-FALSE>)
 check.NoError(t, err)
 ...
-check.Verify(t, resp["success"], check.Equal(<EXPECTED-STATUS>))
-check.Verify(t, resp["results"], check.Equal(<EXPECTED-BODY>))
+check.Expect(t, resp["success"], check.Equal(<EXPECTED-STATUS>))
+check.Expect(t, resp["results"], check.Equal(<EXPECTED-BODY>))
 ...
 ```
 
-However, some modules expose their own matches that can be used together with verify. For
+However, some modules expose their own matches that can be used together with expect. For
 instance, the `github.com/clearblade/cbtest/modules/service` module contains a
 matcher for working with code service responses in a more expressive way:
 
@@ -128,24 +128,24 @@ matcher for working with code service responses in a more expressive way:
 resp, err := devClient.CallService(s.SystemKey(), <SERVICE-NAME>, <SERVICE-PAYLOAD>, <LOG-TRUE-FALSE>)
 check.NoError(t, err)
 ...
-check.Verify(t, resp, service.ResponseEqual(<EXPECTED-STATUS>, <EXPECTED-BODY>))
+check.Expect(t, resp, service.ResponseEqual(<EXPECTED-STATUS>, <EXPECTED-BODY>))
 ...
-check.Verify(t, resp, service.ResonseSuccess(<EXPECTED-BODY>))
+check.Expect(t, resp, service.ResonseSuccess(<EXPECTED-BODY>))
 ...
-check.Verify(t, resp, service.ResponseError(<EXPECTED-BODY>))
+check.Expect(t, resp, service.ResponseError(<EXPECTED-BODY>))
 ...
 ```
 
 Please refer to each of the [modules][modules] for more information.
 
-#### Alternatives to `Verify[E]`
+#### Alternatives to `Expect[E]`
 
 [testify]: https://github.com/stretchr/testify
 
 If for some reason you dislike the `check` module, you can always use other
 assertion libraries. In that case, we recommend using the `assert` and `require`
-packages from the [testify library][testify] as alternatives to `check.VerifyE`
-and `check.Verify` respectively.
+packages from the [testify library][testify] as alternatives to `check.ExpectE`
+and `check.Expect` respectively.
 
 ```Go
 ...
@@ -157,5 +157,5 @@ assert.Equal(t, <EXPECTED-BODY>, resp["results"])
 ...
 ```
 
-Note that verify with matchers will often result in better error messages.
+Note that expect with matchers will often result in better error messages.
 
