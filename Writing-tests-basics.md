@@ -93,67 +93,73 @@ The returned client will be a standard [Go SDK][clearblade-go-sdk] developer cli
 
 [modules]: https://github.com/ClearBlade/cbtest/tree/master/modules
 
-The `github.com/clearblade/cbtest/modules/check` can be used for assertions (through
-you are not required to use it). The module exposes a `Matcher` interface, as well
-as some `Matcher` implementations that can be used with the `Expect[E]` functions:
+For assertions you can use the `should` module an its sub-packages:
+
+- `github.com/clearblade/cbtest/modules/should`: Exposes the `Expect[E]`.
+
+- `github.com/clearblade/cbtest/modules/should/to`: Contains core matchers.
+
+The above packages can be combined to create expressive assertions that look
+like follows:
 
 ```Go
 ...
-check.Expect(t, ACTUAL, MATCHER) // will panic on failure
+should.Expect(t, ACTUAL, to.MATCHER) // will panic on failure
 ...
-verified := check.ExpectE(t, ACTUAL, MATCHER) // will return boolean on failure
+matches := should.ExpectE(t, ACTUAL, to.MATCHER) // will return boolean on failure
 ...
 ```
 
 #### In practice
 
-You can use the `Expect[E]` functions to check the response of a code service:
+You can use the `Expect[E]` functions to assert the response of a code service:
 
 ```Go
 ...
 resp, err := devClient.CallService(s.SystemKey(), <SERVICE-NAME>, <SERVICE-PAYLOAD>, <LOG-TRUE-FALSE>)
-check.NoError(t, err)
+should.NoError(t, err)
 ...
-check.Expect(t, resp["success"], check.Equal(<EXPECTED-STATUS>))
-check.Expect(t, resp["results"], check.Equal(<EXPECTED-BODY>))
+should.Expect(t, resp["success"], to.Equal(<EXPECTED-STATUS>))
+should.Expect(t, resp["results"], to.Equal(<EXPECTED-BODY>))
 ...
 ```
 
-However, some modules expose their own matches that can be used together with expect. For
-instance, the `github.com/clearblade/cbtest/modules/service` module contains a
-matcher for working with code service responses in a more expressive way:
+However, some modules expose their own matchers that can be used together with
+expect. For instance, the `github.com/clearblade/cbtest/modules/service` module
+contains a matcher for working with code service responses in a more expressive
+way:
 
 ```Go
 ...
 resp, err := devClient.CallService(s.SystemKey(), <SERVICE-NAME>, <SERVICE-PAYLOAD>, <LOG-TRUE-FALSE>)
-check.NoError(t, err)
+should.NoError(t, err)
 ...
-check.Expect(t, resp, service.ResponseEqual(<EXPECTED-STATUS>, <EXPECTED-BODY>))
+should.Expect(t, resp, service.ResponseEqual(<EXPECTED-STATUS>, <EXPECTED-BODY>))
 ...
-check.Expect(t, resp, service.ResonseSuccess(<EXPECTED-BODY>))
+should.Expect(t, resp, service.ResonseSuccess(<EXPECTED-BODY>))
 ...
-check.Expect(t, resp, service.ResponseError(<EXPECTED-BODY>))
+should.Expect(t, resp, service.ResponseError(<EXPECTED-BODY>))
 ...
 ```
 
 Please refer to each of the [modules][modules] for more information.
 
-#### Alternatives to `Expect[E]`
+#### Alternatives to `should`
 
 [testify]: https://github.com/stretchr/testify
 
-If for some reason you dislike the `check` module, you can always use other
+If for some reason you dislike the `should` module, you can always use other
 assertion libraries. In that case, we recommend using the `assert` and `require`
-packages from the [testify library][testify] as alternatives to `check.ExpectE`
-and `check.Expect` respectively.
+packages from the [testify library][testify] as alternatives to `should.ExpectE`
+and `should.Expect` respectively.
 
 ```Go
 ...
 resp, err := devClient.CallService(s.SystemKey(), <SERVICE-NAME>, <SERVICE-PAYLOAD>, <LOG-TRUE-FALSE>)
 require.NoError(t, err)
 ...
-assert.Equal(t, <EXPECTED-STATUS>, resp["success"])
-assert.Equal(t, <EXPECTED-BODY>, resp["results"])
+require.Equal(t, <EXPECTED-STATUS>, resp["success"])
+require.Equal(t, <EXPECTED-BODY>, resp["results"])
 ...
 ```
 
