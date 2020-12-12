@@ -13,6 +13,8 @@
 
 [Writing tests basics](Writing-tests-basics)
 
+[Writing tests flows](Writing-tests-flows)
+
 [Next steps](Next-steps)
 
 ### Contributing
