@@ -17,6 +17,3 @@
 
 [Next steps](Next-steps)
 
-### Contributing
-
-[Contributing](Contributing)
