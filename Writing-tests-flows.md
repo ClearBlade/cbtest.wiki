@@ -24,7 +24,7 @@ The builder lets you create the workflows using a fluent builder pattern. A
 run its steps in parallel (hence unpredictable order); a worker in the workflow
 can be defined using the `Run` block.
 
-See the following example for reference:
+For instance, in the following example:
 
 ```Go
 workflow := flow.NewBuilder().Sequence(func(b *flow.Builder) {
@@ -61,9 +61,12 @@ workflow := flow.NewBuilder().Sequence(func(b *flow.Builder) {
 })
 ```
 
-Please note that in the example above, the workers that we pass to `Run` are
-lazily evaluated, and will be executed later when we run the workflow; in contrast
-with `Sequence` and `Parallel` that are evaluated eagerly.
+The workers that print `FOO`, `BAR`, and `BAZ` will be run in parallel; while the
+workers that print `ONE`, `TWO`, and `THREE` will be run sequentially.
+
+Also please note that the workers that we pass to `Run` function are lazily evaluated,
+and will be executed later when we run the workflow; in contrast with `Sequence` and
+`Parallel` that are evaluated eagerly.
 
 ### Flow runner
 
@@ -84,7 +87,7 @@ is usually created before the worker is ran. However, sometimes we have workflow
 that are separated in initialization, action, and verification stages; with the
 latter stages depending on values created in the former stages.
 
-For example, a worker could create a databse connection in an initial stage, passing
+For example, a worker could create a database connection in an initial stage, passing
 the value down for a different worker to use. In those cases, we can use the memoizer:
 
 ```Go
@@ -113,6 +116,21 @@ workflow := flow.NewBuilder().Sequence(func(b *flow.Builder) {
   })
 })
 ```
+
+#### Other ways of sharing values between workers
+
+Nothing is stopping you from sharing values with workers by using pointers,
+closure scope capture, etc; but keep in mind that in Go most types are **not**
+thread-safe, meaning that you will have to be very-careful when sharing mutable
+values between parallel workers. In parallel programming we usually deal with
+concurrent access using some of the following:
+
+1. Synchronize access using primitives such as mutexes, semaphores, etc.
+
+2. Partitioning the data, and making sure each worker only accesses its own partition.
+
+The memoizer is a generalization of the second approach, each memoized context is
+a "partition" that only one worker can access at a time.
 
 ### Full example
 
